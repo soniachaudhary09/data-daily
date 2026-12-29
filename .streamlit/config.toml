@@ -1,0 +1,28 @@
+[browser]
+gatherUsageStats = false
+
+[theme]
+baseRadius = "0.75rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#5546E8"
+backgroundColor = "#F4F3FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#29234A"
+borderColor = "#E8E4F2"
+
+[theme.dark]
+primaryColor = "#A99FFF"
+backgroundColor = "#211B38"
+secondaryBackgroundColor = "#30264C"
+textColor = "#F4F3FF"
+borderColor = "#483C6B"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F3FF"
+
+[theme.dark.sidebar]
+backgroundColor = "#191430"
+secondaryBackgroundColor = "#30264C"
