@@ -1,0 +1,6 @@
+scores.db
+private/
+.streamlit/secrets.toml
+data/my_questions.csv
+__pycache__/
+.vscode/
