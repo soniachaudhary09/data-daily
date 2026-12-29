@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: transparent; }
+  .box { background: #171525; border: 1px solid #3B3456; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .box:focus-within { border-color: #A855F7; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #1F1B33; color: #A9A4C4; font: 12px "Segoe UI", sans-serif; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .bar span:last-child { margin-left: auto; }
+  .area { position: relative; flex: 1; display: flex; min-height: 0; }
+  .numbers, pre, textarea { font: 14px/21px Consolas, "Cascadia Mono", Menlo, monospace; padding: 10px 0; }
+  .numbers { width: 42px; flex: none; text-align: right; padding-right: 10px; color: #7F849C; overflow: hidden; white-space: pre; user-select: none; }
+  .code { position: relative; flex: 1; min-width: 0; }
+  pre, textarea { position: absolute; inset: 0; width: 100%; height: 100%; padding-left: 4px; padding-right: 12px; border: 0; white-space: pre; tab-size: 4; }
+  pre { color: #E8E6F3; overflow: hidden; pointer-events: none; }
+  textarea { background: transparent; color: transparent; caret-color: #fff; resize: none; outline: none; overflow: auto; }
+  textarea::selection { background: rgba(130, 170, 255, .35); }
+  textarea::placeholder { color: #7F849C; }
+  .k { color: #C792EA; } .s { color: #C3E88D; } .f { color: #82AAFF; } .n { color: #F78C6C; } .c { color: #7F849C; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="bar"><i class="dot" style="background:#FF8066"></i><i class="dot" style="background:#FFC857"></i><i class="dot" style="background:#18C6B3"></i><span id="name"></span></div>
+  <div class="area"><div class="numbers" id="numbers"></div>
+    <div class="code"><pre id="paint" aria-hidden="true"></pre>
+      <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div></div>
+</div>
+<script>
+const text = document.getElementById("text"), paint = document.getElementById("paint"), numbers = document.getElementById("numbers");
+const KEYWORDS = {
+  sql: "select from where group by order having join inner left right full outer cross on as and or not in is null like between exists distinct limit offset union all with recursive case when then else end over partition rows range preceding following unbounded current row asc desc insert update delete create table values into set",
+  python: "and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield True False None"
+};
+let language = "sql", words = new Set(), started = false, sent = null, timer = null;
+
+const send = (type, data) => window.parent.postMessage({ isStreamlitMessage: true, type, ...data }, "*");
+const safe = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function colour(code) {
+  const comment = language === "sql" ? "--[^\\n]*|/\\*[\\s\\S]*?(?:\\*/|$)" : "#[^\\n]*";
+  const strings = language === "sql" ? "'(?:[^']|'')*'?|\"[^\"]*\"?" : "'''[\\s\\S]*?(?:'''|$)|\"\"\"[\\s\\S]*?(?:\"\"\"|$)|'(?:\\\\.|[^'\\\\\\n])*'?|\"(?:\\\\.|[^\"\\\\\\n])*\"?";
+  const parts = new RegExp(`(${comment})|(${strings})|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_]\\w*)(?=(\\s*\\()?)`, "g");
+  let out = "", at = 0, m;
+  while ((m = parts.exec(code))) {
+    out += safe(code.slice(at, m.index));
+    const word = language === "sql" && m[4] ? m[4].toLowerCase() : m[4];
+    const kind = m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : words.has(word) ? "k" : m[5] ? "f" : "";
+    out += kind ? `<span class="${kind}">${safe(m[0])}</span>` : safe(m[0]);
+    at = m.index + m[0].length;
+  }
+  return out + safe(code.slice(at)) + "\n";
+}
+function draw() {
+  paint.innerHTML = colour(text.value);
+  numbers.textContent = text.value.split("\n").map((_, i) => i + 1).join("\n") + "\n";
+  scroll();
+}
+function scroll() { paint.scrollTop = numbers.scrollTop = text.scrollTop; paint.scrollLeft = text.scrollLeft; }
+function share() {
+  clearTimeout(timer);
+  if (text.value === sent) return;
+  sent = text.value;
+  send("streamlit:setComponentValue", { value: sent, dataType: "json" });
+}
+text.addEventListener("input", () => { draw(); clearTimeout(timer); timer = setTimeout(share, 700); });
+text.addEventListener("scroll", scroll);
+text.addEventListener("blur", share);
+text.addEventListener("keydown", e => {
+  if (e.key === "Tab" && !e.shiftKey && !text.readOnly) { e.preventDefault(); text.setRangeText("    ", text.selectionStart, text.selectionEnd, "end"); text.dispatchEvent(new Event("input")); }
+  if (e.key === "Escape") text.blur();   // lets keyboard users leave the editor
+});
+window.addEventListener("message", e => {
+  if (e.data.type !== "streamlit:render") return;
+  const a = e.data.args;
+  language = a.language; words = new Set(KEYWORDS[language].split(" "));
+  document.getElementById("name").textContent = language === "sql" ? "query.sql" : "main.py";
+  text.placeholder = language === "sql" ? "SELECT ..." : "Write your code here";
+  text.readOnly = a.readonly;
+  document.getElementById("box").style.height = a.height + "px";
+  if (!started) { started = true; text.value = sent = a.value; }
+  draw();
+  send("streamlit:setFrameHeight", { height: a.height + 2 });
+});
+send("streamlit:componentReady", { apiVersion: 1 });
+</script>
+</body>
+</html>

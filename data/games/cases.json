@@ -1,0 +1,135 @@
+[
+ {
+  "id": "refunds",
+  "title": "The Midnight Refunds",
+  "level": "Medium",
+  "intro": "Moonlight Mart has lost a lot of money in December. The till is fine and nothing was stolen from the shelves. The owner thinks the answer is hiding in the refunds. Five people work here, and one of them did it.",
+  "tables": [
+   "staff",
+   "shifts",
+   "refunds",
+   "accounts"
+  ],
+  "setup": "CREATE TABLE staff (id INTEGER, name TEXT, job TEXT, phone TEXT);CREATE TABLE shifts (staff_id INTEGER, work_date TEXT);CREATE TABLE refunds (id INTEGER, staff_id INTEGER, refund_date TEXT, amount INTEGER, paid_to TEXT);CREATE TABLE accounts (account_no TEXT, phone TEXT);INSERT INTO staff VALUES (1,'Kabir','Cashier','98xxxx1101'),(2,'Tanya','Shift Manager','98xxxx2202'),(3,'Imran','Cashier','98xxxx3303'),(4,'Leela','Accountant','98xxxx4404'),(5,'Rohit','Store Helper','98xxxx5505');INSERT INTO shifts VALUES (1,'2026-12-01'),(3,'2026-12-01'),(4,'2026-12-01'),(5,'2026-12-01'),(1,'2026-12-02'),(3,'2026-12-02'),(4,'2026-12-02'),(5,'2026-12-02'),(1,'2026-12-03'),(2,'2026-12-03'),(4,'2026-12-03'),(5,'2026-12-03'),(2,'2026-12-04'),(3,'2026-12-04'),(4,'2026-12-04'),(5,'2026-12-04'),(1,'2026-12-05'),(2,'2026-12-05'),(3,'2026-12-05'),(4,'2026-12-05'),(1,'2026-12-06'),(2,'2026-12-06'),(3,'2026-12-06'),(5,'2026-12-06'),(1,'2026-12-07'),(3,'2026-12-07'),(5,'2026-12-07'),(1,'2026-12-08'),(2,'2026-12-08'),(4,'2026-12-08'),(5,'2026-12-08'),(2,'2026-12-09'),(3,'2026-12-09'),(4,'2026-12-09'),(5,'2026-12-09'),(1,'2026-12-10'),(2,'2026-12-10'),(3,'2026-12-10'),(4,'2026-12-10'),(1,'2026-12-11'),(2,'2026-12-11'),(3,'2026-12-11'),(4,'2026-12-11'),(5,'2026-12-11'),(1,'2026-12-12'),(3,'2026-12-12'),(4,'2026-12-12'),(5,'2026-12-12'),(1,'2026-12-13'),(2,'2026-12-13'),(5,'2026-12-13'),(2,'2026-12-14'),(3,'2026-12-14'),(4,'2026-12-14'),(5,'2026-12-14'),(1,'2026-12-15'),(2,'2026-12-15'),(3,'2026-12-15'),(4,'2026-12-15'),(1,'2026-12-16'),(2,'2026-12-16'),(3,'2026-12-16'),(4,'2026-12-16'),(5,'2026-12-16'),(1,'2026-12-17'),(3,'2026-12-17'),(4,'2026-12-17'),(5,'2026-12-17'),(1,'2026-12-18'),(2,'2026-12-18'),(4,'2026-12-18'),(5,'2026-12-18'),(2,'2026-12-19'),(3,'2026-12-19'),(4,'2026-12-19'),(5,'2026-12-19'),(1,'2026-12-20'),(2,'2026-12-20'),(3,'2026-12-20'),(1,'2026-12-21'),(2,'2026-12-21'),(3,'2026-12-21'),(5,'2026-12-21'),(1,'2026-12-22'),(2,'2026-12-22'),(3,'2026-12-22'),(4,'2026-12-22'),(5,'2026-12-22'),(1,'2026-12-23'),(2,'2026-12-23'),(4,'2026-12-23'),(5,'2026-12-23'),(2,'2026-12-24'),(3,'2026-12-24'),(4,'2026-12-24'),(5,'2026-12-24'),(1,'2026-12-25'),(2,'2026-12-25'),(3,'2026-12-25'),(4,'2026-12-25'),(1,'2026-12-26'),(2,'2026-12-26'),(3,'2026-12-26'),(4,'2026-12-26'),(5,'2026-12-26'),(1,'2026-12-27'),(2,'2026-12-27'),(3,'2026-12-27'),(4,'2026-12-27'),(5,'2026-12-27'),(1,'2026-12-28'),(2,'2026-12-28'),(3,'2026-12-28'),(4,'2026-12-28'),(5,'2026-12-28');INSERT INTO refunds VALUES (501,1,'2026-10-05',400,'AC-120'),(502,3,'2026-10-18',650,'AC-245'),(503,1,'2026-10-27',300,'AC-318'),(504,3,'2026-11-06',550,'AC-402'),(505,1,'2026-11-15',480,'AC-137'),(506,3,'2026-11-28',700,'AC-266'),(507,1,'2026-12-03',350,'AC-511'),(508,1,'2026-12-04',9500,'AC-714'),(509,3,'2026-12-06',600,'AC-623'),(510,1,'2026-12-09',8800,'AC-714'),(511,3,'2026-12-11',450,'AC-245'),(512,1,'2026-12-14',9900,'AC-714'),(513,1,'2026-12-16',520,'AC-833'),(514,1,'2026-12-19',9200,'AC-714'),(515,3,'2026-12-22',380,'AC-245'),(516,1,'2026-12-24',9700,'AC-714');INSERT INTO accounts VALUES ('AC-714','98xxxx2202'),('AC-245','97xxxx6111'),('AC-120','97xxxx6222'),('AC-318','97xxxx6333'),('AC-402','97xxxx6444'),('AC-137','97xxxx6555'),('AC-266','97xxxx6666'),('AC-511','97xxxx6777'),('AC-623','97xxxx6888'),('AC-833','97xxxx6999');",
+  "clues": [
+   {
+    "title": "When did it start?",
+    "task": "Show each **month** (like 2026-12) and the **total amount** refunded. `substr(refund_date, 1, 7)` gives the month.",
+    "hint": "GROUP BY the month and use SUM(amount).",
+    "answer": "SELECT substr(refund_date, 1, 7), SUM(amount) FROM refunds GROUP BY substr(refund_date, 1, 7)",
+    "found": "October and November look normal. In December, refunds jumped to about 30 times as much. Something changed."
+   },
+   {
+    "title": "Whose login was used?",
+    "task": "For **December 2026**, show each staff **name** and the **total amount** refunded with their login. Leave out people with no refunds.",
+    "hint": "JOIN staff to refunds on staff_id, keep December with WHERE, then GROUP BY the name.",
+    "answer": "SELECT s.name, SUM(r.amount) FROM refunds r JOIN staff s ON s.id = r.staff_id WHERE r.refund_date LIKE '2026-12%' GROUP BY s.name",
+    "found": "Nearly all of it went through Kabir's login. It looks bad for him. But a good detective checks one more thing."
+   },
+   {
+    "title": "Was he even there?",
+    "task": "Show the **id** and **refund_date** of December refunds made on days when that staff member had **no shift**.",
+    "hint": "LEFT JOIN shifts on both staff_id and the date, then keep rows where the shift IS NULL. NOT EXISTS works too.",
+    "answer": "SELECT r.id, r.refund_date FROM refunds r LEFT JOIN shifts w ON w.staff_id = r.staff_id AND w.work_date = r.refund_date WHERE r.refund_date LIKE '2026-12%' AND w.staff_id IS NULL",
+    "found": "Five refunds used Kabir's login on days he wasn't working! Someone else knows his password."
+   },
+   {
+    "title": "Follow the money",
+    "task": "Show each account in **paid_to** that got **more than 2 refunds in December**, and **how many** it got.",
+    "hint": "GROUP BY paid_to, then HAVING COUNT(*) > 2.",
+    "answer": "SELECT paid_to, COUNT(*) FROM refunds WHERE refund_date LIKE '2026-12%' GROUP BY paid_to HAVING COUNT(*) > 2",
+    "found": "One account, AC-714, got five refunds. No real customer returns things that often."
+   },
+   {
+    "title": "Who owns the account?",
+    "task": "Show the **name** and **job** of the staff member whose **phone** matches the owner of account **AC-714**.",
+    "hint": "JOIN accounts to staff on phone, and filter by account_no.",
+    "answer": "SELECT s.name, s.job FROM accounts a JOIN staff s ON s.phone = a.phone WHERE a.account_no = 'AC-714'",
+    "found": "Now we have a name. Before you accuse anyone, check that they had the chance to do it."
+   },
+   {
+    "title": "The last check",
+    "task": "**How many** of the refunds to **AC-714** happened on days when **Tanya** (staff id 2) was working?",
+    "hint": "JOIN refunds to shifts on the date, keep staff_id 2 and paid_to AC-714, then COUNT(*).",
+    "answer": "SELECT COUNT(*) FROM refunds r JOIN shifts w ON w.work_date = r.refund_date WHERE r.paid_to = 'AC-714' AND w.staff_id = 2",
+    "found": "All five. She was in the shop every single time, and Kabir was not."
+   }
+  ],
+  "question": "Who took the money?",
+  "suspects": [
+   "Kabir, the cashier",
+   "Tanya, the shift manager",
+   "Imran, the cashier",
+   "Leela, the accountant",
+   "Rohit, the store helper"
+  ],
+  "culprit": "Tanya, the shift manager",
+  "ending": "Tanya used Kabir's login on his days off and sent the refunds to her own account. Kabir is innocent. If you had stopped at clue 2, you would have blamed the wrong person. That is why analysts check twice."
+ },
+ {
+  "id": "sales",
+  "title": "The Case of the Falling Sales",
+  "level": "Hard",
+  "intro": "PaperKite sells notebooks online. In November, its sales suddenly fell. The marketing team blames the weather, and the boss blames the marketing team. You have the data. Find out what really happened.",
+  "tables": [
+   "payments",
+   "releases",
+   "adverts"
+  ],
+  "setup": "CREATE TABLE payments (id INTEGER, pay_date TEXT, device TEXT, app_version TEXT, amount INTEGER, status TEXT, error TEXT);CREATE TABLE releases (app_version TEXT, device TEXT, release_date TEXT, change TEXT);CREATE TABLE adverts (month TEXT, spent INTEGER);INSERT INTO payments VALUES (1,'2026-10-01','Android','4.1',1500,'Paid',NULL),(2,'2026-10-01','iPhone','4.1',2000,'Paid',NULL),(3,'2026-10-02','Website','web',1500,'Paid',NULL),(4,'2026-10-03','Android','4.1',1500,'Paid',NULL),(5,'2026-10-04','iPhone','4.1',2000,'Paid',NULL),(6,'2026-10-05','Website','web',2000,'Paid',NULL),(7,'2026-10-06','Android','4.1',800,'Paid',NULL),(8,'2026-10-07','iPhone','4.1',800,'Failed','LOW_BALANCE'),(9,'2026-10-07','Website','web',2000,'Paid',NULL),(10,'2026-10-08','Android','4.1',1500,'Paid',NULL),(11,'2026-10-09','iPhone','4.1',2000,'Paid',NULL),(12,'2026-10-10','Website','web',800,'Paid',NULL),(13,'2026-10-11','Android','4.1',500,'Paid',NULL),(14,'2026-10-12','iPhone','4.1',1500,'Paid',NULL),(15,'2026-10-13','Website','web',1200,'Paid',NULL),(16,'2026-10-13','Android','4.1',800,'Paid',NULL),(17,'2026-10-14','iPhone','4.1',500,'Paid',NULL),(18,'2026-10-15','Website','web',2000,'Paid',NULL),(19,'2026-10-16','Android','4.1',500,'Paid',NULL),(20,'2026-10-17','iPhone','4.1',2000,'Paid',NULL),(21,'2026-10-18','Website','web',1500,'Paid',NULL),(22,'2026-10-19','Android','4.1',1500,'Paid',NULL),(23,'2026-10-19','iPhone','4.1',2000,'Failed','LOW_BALANCE'),(24,'2026-10-20','Website','web',800,'Paid',NULL),(25,'2026-10-21','Android','4.1',2000,'Paid',NULL),(26,'2026-10-22','iPhone','4.1',500,'Paid',NULL),(27,'2026-10-23','Website','web',2000,'Paid',NULL),(28,'2026-10-24','Android','4.1',500,'Paid',NULL),(29,'2026-10-25','iPhone','4.1',500,'Paid',NULL),(30,'2026-10-25','Website','web',500,'Paid',NULL),(31,'2026-10-26','Android','4.1',800,'Paid',NULL),(32,'2026-10-27','iPhone','4.1',800,'Paid',NULL),(33,'2026-10-28','Website','web',2000,'Paid',NULL),(34,'2026-10-29','Android','4.1',500,'Paid',NULL),(35,'2026-10-30','iPhone','4.1',1500,'Paid',NULL),(36,'2026-10-31','Website','web',1200,'Paid',NULL),(37,'2026-11-01','Android','4.1',1500,'Paid',NULL),(38,'2026-11-01','iPhone','4.1',2000,'Paid',NULL),(39,'2026-11-02','Website','web',800,'Paid',NULL),(40,'2026-11-03','Android','4.1',2000,'Paid',NULL),(41,'2026-11-04','iPhone','4.1',800,'Paid',NULL),(42,'2026-11-05','Website','web',1200,'Paid',NULL),(43,'2026-11-06','Android','4.2',1500,'Failed','UPI_SCREEN_BLANK'),(44,'2026-11-06','iPhone','4.1',500,'Failed','LOW_BALANCE'),(45,'2026-11-07','Website','web',500,'Paid',NULL),(46,'2026-11-08','Android','4.2',1500,'Failed','UPI_SCREEN_BLANK'),(47,'2026-11-09','iPhone','4.1',1200,'Paid',NULL),(48,'2026-11-10','Website','web',1500,'Paid',NULL),(49,'2026-11-11','Android','4.2',2000,'Paid',NULL),(50,'2026-11-11','iPhone','4.1',500,'Paid',NULL),(51,'2026-11-12','Website','web',1200,'Paid',NULL),(52,'2026-11-13','Android','4.2',1200,'Failed','LOW_BALANCE'),(53,'2026-11-14','iPhone','4.1',800,'Paid',NULL),(54,'2026-11-15','Website','web',2000,'Paid',NULL),(55,'2026-11-16','Android','4.2',1200,'Failed','UPI_SCREEN_BLANK'),(56,'2026-11-16','iPhone','4.1',500,'Paid',NULL),(57,'2026-11-17','Website','web',500,'Paid',NULL),(58,'2026-11-18','Android','4.2',2000,'Failed','UPI_SCREEN_BLANK'),(59,'2026-11-19','iPhone','4.1',500,'Failed','LOW_BALANCE'),(60,'2026-11-20','Website','web',1500,'Paid',NULL),(61,'2026-11-21','Android','4.2',500,'Paid',NULL),(62,'2026-11-21','iPhone','4.1',1200,'Paid',NULL),(63,'2026-11-22','Website','web',1500,'Paid',NULL),(64,'2026-11-23','Android','4.2',500,'Failed','UPI_SCREEN_BLANK'),(65,'2026-11-24','iPhone','4.1',500,'Paid',NULL),(66,'2026-11-25','Website','web',500,'Paid',NULL),(67,'2026-11-26','Android','4.2',800,'Failed','UPI_SCREEN_BLANK'),(68,'2026-11-26','iPhone','4.1',800,'Paid',NULL),(69,'2026-11-27','Website','web',500,'Paid',NULL),(70,'2026-11-28','Android','4.2',1500,'Failed','UPI_SCREEN_BLANK'),(71,'2026-11-29','iPhone','4.1',1500,'Paid',NULL),(72,'2026-11-30','Website','web',1500,'Paid',NULL);INSERT INTO releases VALUES ('4.0','Android','2026-08-12','New product photos'),('4.1','Android','2026-09-10','Faster search'),('4.1','iPhone','2026-09-12','Faster search'),('4.2','Android','2026-11-06','New UPI payment screen');INSERT INTO adverts VALUES ('2026-10',20000),('2026-11',20000);",
+  "clues": [
+   {
+    "title": "Is it true?",
+    "task": "Show each **month** (like 2026-10) and the **total amount** of **Paid** payments. `substr(pay_date, 1, 7)` gives the month.",
+    "hint": "WHERE status = 'Paid', then GROUP BY the month.",
+    "answer": "SELECT substr(pay_date, 1, 7), SUM(amount) FROM payments WHERE status = 'Paid' GROUP BY substr(pay_date, 1, 7)",
+    "found": "It's true: sales really fell in November. Always check this first."
+   },
+   {
+    "title": "Did customers stop coming?",
+    "task": "Show each **month** and the **number of payments tried**, whether Paid or Failed.",
+    "hint": "Don't filter by status this time. COUNT(*) for each month.",
+    "answer": "SELECT substr(pay_date, 1, 7), COUNT(*) FROM payments GROUP BY substr(pay_date, 1, 7)",
+    "found": "The same number of people tried to pay in both months. The adverts and the weather are not the problem. People wanted to buy, but couldn't."
+   },
+   {
+    "title": "Which device?",
+    "task": "For **November**, show each **device** and its **percentage of Failed payments**, rounded to 1 decimal.",
+    "hint": "100.0 * SUM(CASE WHEN status = 'Failed' THEN 1 ELSE 0 END) / COUNT(*), then ROUND it.",
+    "answer": "SELECT device, ROUND(100.0 * SUM(CASE WHEN status = 'Failed' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM payments WHERE pay_date LIKE '2026-11%' GROUP BY device",
+    "found": "Android is far worse than the others. Now we know where to look."
+   },
+   {
+    "title": "Which version?",
+    "task": "For **Android in November**, show each **app_version**, the **number of payments tried** and the **number Failed**.",
+    "hint": "Filter device and month, GROUP BY app_version, then use COUNT(*) and a SUM with CASE.",
+    "answer": "SELECT app_version, COUNT(*), SUM(CASE WHEN status = 'Failed' THEN 1 ELSE 0 END) FROM payments WHERE device = 'Android' AND pay_date LIKE '2026-11%' GROUP BY app_version",
+    "found": "Version 4.1 was fine. Most payments on version 4.2 failed."
+   },
+   {
+    "title": "What went wrong?",
+    "task": "For **Failed** payments on version **4.2**, show the **most common error** and **how many times** it happened. Show 1 row.",
+    "hint": "GROUP BY error, ORDER BY COUNT(*) DESC, LIMIT 1.",
+    "answer": "SELECT error, COUNT(*) FROM payments WHERE app_version = '4.2' AND status = 'Failed' GROUP BY error ORDER BY COUNT(*) DESC LIMIT 1",
+    "found": "UPI_SCREEN_BLANK. Customers reached the payment page and saw nothing."
+   },
+   {
+    "title": "What changed that day?",
+    "task": "Use a **CTE** or subquery. Find the **first date** when UPI_SCREEN_BLANK happened, then show the **app_version**, **release_date** and **change** of the **latest Android release on or before** that date.",
+    "hint": "WITH first AS (SELECT MIN(pay_date) AS d ...). Then keep Android releases with release_date <= d, newest first, LIMIT 1.",
+    "answer": "WITH first_error AS (SELECT MIN(pay_date) AS d FROM payments WHERE error = 'UPI_SCREEN_BLANK') SELECT r.app_version, r.release_date, r.change FROM releases r JOIN first_error f ON r.release_date <= f.d WHERE r.device = 'Android' ORDER BY r.release_date DESC LIMIT 1",
+    "found": "The new UPI payment screen came out just before the errors began."
+   }
+  ],
+  "question": "Why did sales fall?",
+  "suspects": [
+   "Bad weather kept customers away",
+   "The company spent less on adverts",
+   "The new Android app broke the UPI payment screen",
+   "The iPhone app became slower",
+   "Prices went up in November"
+  ],
+  "culprit": "The new Android app broke the UPI payment screen",
+  "ending": "Version 4.2 for Android showed a blank UPI screen, so customers who wanted to pay couldn't. In an interview, this is a perfect answer to 'Sales fell. What would you do?': check that it's true, then narrow it down step by step."
+ }
+]

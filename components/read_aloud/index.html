@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+body{margin:0;background:transparent}
+button{font:600 14px "Segoe UI",sans-serif;color:#29234A;background:#E9E5FF;border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+button:hover{background:#DCD5FF} button:focus-visible{outline:2px solid #A855F7;outline-offset:-2px}
+</style></head><body><button id="b">🔊 Hear the question</button><script>
+const b=document.getElementById("b"),send=(type,d)=>window.parent.postMessage({isStreamlitMessage:true,type,...d},"*");let text="";
+const talk=window.speechSynthesis;
+b.onclick=()=>{ if(!talk){b.textContent="This browser can't read aloud";return;}
+  if(talk.speaking){talk.cancel();return;}
+  const u=new SpeechSynthesisUtterance(text);const v=talk.getVoices();
+  u.voice=v.find(x=>x.lang==="en-IN")||v.find(x=>x.lang.startsWith("en"))||null;u.lang=u.voice?u.voice.lang:"en-IN";u.rate=.95;
+  u.onstart=()=>b.textContent="⏹ Stop";u.onend=u.onerror=()=>b.textContent="🔊 Hear the question";talk.speak(u);};
+window.addEventListener("pagehide",()=>talk&&talk.cancel());
+window.addEventListener("message",e=>{if(e.data.type!=="streamlit:render")return;text=e.data.args.text;send("streamlit:setFrameHeight",{height:42});});
+send("streamlit:componentReady",{apiVersion:1});
+</script></body></html>

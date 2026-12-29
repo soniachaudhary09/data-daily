@@ -1,0 +1,339 @@
+﻿id,topic,level,skill,type,question,answer,wrong1,wrong2,wrong3,explanation
+PY01,Python,Easy,Lists and dictionaries,choice,"What does this print?
+```python
+print(len([10, 20, 30]))
+```",`3`,`60`,`2`,`30`,len counts the items in the list. It does not add them.
+PY02,Python,Easy,Basics,choice,"What does this print?
+```python
+print(7 // 2)
+```",`3`,`3.5`,`4`,`1`,"// divides and drops the decimal part. % would give the remainder, 1."
+PY03,Python,Easy,Lists and dictionaries,choice,"What does this print?
+```python
+nums = [5, 10, 15]
+print(nums[-1])
+```",`15`,`5`,`10`,An error,-1 means the last item.
+PY04,Python,Easy,Basics,choice,"What does this print?
+```python
+print(""5"" + ""5"")
+```",`55`,`10`,`5 5`,An error,"Both are text, so + joins them."
+PY05,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+```","`[1, 2, 3]`","`[1, 2]`",`[3]`,An error,b = a does not make a copy. Both names point to the same list.
+PY06,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+d = {""tea"": 10}
+print(d.get(""milk"", 0))
+```",`0`,`None`,`10`,A KeyError,get returns the second value when the key is missing.
+PY07,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+print([x * 2 for x in range(3)])
+```","`[0, 2, 4]`","`[2, 4, 6]`","`[0, 1, 2]`","`[0, 2, 4, 6]`","range(3) gives 0, 1, 2. Each one is doubled."
+PY08,Python,Medium,Pandas basics,choice,"In Pandas, which line keeps only the rows where amount is more than 500?","`df[df[""amount""] > 500]`","`df[""amount""] > 500`",`df.amount(500)`,"`df.groupby(""amount"")`",The part inside gives True or False for each row. df[...] keeps the True rows.
+PY09,Python,Medium,Grouping and joining,choice,"In Pandas, which line gives the total amount for each city?","`df.groupby(""city"")[""amount""].sum()`","`df[""city""].sum(""amount"")`","`df.sort_values(""city"")[""amount""]`","`df[""amount""].sum()`","groupby makes one group for each city, then sum adds the amounts in it."
+PY10,Python,Hard,Grouping and joining,choice,"What does `df.merge(other, on=""id"", how=""left"")` keep?","Every row of df, with matches from other",Only rows found in both,"Every row of other, with matches from df",Every row from both,A left merge keeps everything from the left table. Missing matches become NaN.
+SQL01,SQL,Easy,Filtering,write,Show the **name** of every customer who lives in **Delhi**.,SELECT name FROM customers WHERE city = 'Delhi',,,,WHERE keeps only the rows that match.
+SQL02,SQL,Easy,Sorting,write,"Show the **product** and **amount** of all orders, with the **biggest amount first**.","SELECT product, amount FROM orders ORDER BY amount DESC",,,,DESC means from big to small.
+SQL03,SQL,Medium,Grouping,write,Show each **status** and **how many orders** have it.,"SELECT status, COUNT(*) FROM orders GROUP BY status",,,,"GROUP BY makes one row for each status, and COUNT(*) counts the orders in it."
+SQL04,SQL,Medium,Joins,write,Show each customer's **name** and their **total amount** from **Paid** orders.,"SELECT c.name, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'Paid' GROUP BY c.id, c.name",,,,"Join the tables, keep Paid orders, then add them up for each customer."
+SQL05,SQL,Medium,Joins,write,Show the **name** of customers who have **never ordered**.,SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL,,,,LEFT JOIN keeps every customer. Those without orders have NULL on the right side.
+SQL06,SQL,Hard,Subqueries,write,"Show the **second highest** order amount. If the highest amount appears twice, it still counts once.",SELECT MAX(amount) FROM orders WHERE amount < (SELECT MAX(amount) FROM orders),,,,The inner query finds the highest amount. The outer one finds the biggest below it.
+SQL07,SQL,Easy,Grouping,choice,Which word removes repeated values from a result?,`DISTINCT`,`UNIQUE`,`DIFFERENT`,`GROUP`,SELECT DISTINCT city shows each city once.
+SQL08,SQL,Medium,Grouping,choice,What is the difference between WHERE and HAVING?,"WHERE filters rows before grouping, HAVING filters groups after","WHERE filters groups after grouping, HAVING filters rows before",They are exactly the same,HAVING works only on text,Example: HAVING COUNT(*) > 2 keeps only groups with more than 2 rows.
+SQL09,SQL,Medium,Filtering,choice,How do you find rows where city is empty (NULL)?,`WHERE city IS NULL`,`WHERE city = NULL`,`WHERE city == ''`,`WHERE NULL(city)`,"NULL means unknown, so = never matches it. Use IS NULL."
+SQL10,SQL,Hard,Window functions,choice,"Marks are 90, 90 and 80. What does RANK() give them, highest first?","1, 1, 3","1, 1, 2","1, 2, 3","1, 2, 2","RANK skips a number after a tie. DENSE_RANK would give 1, 1, 2."
+BI01,Power BI,Easy,Power Query,choice,Where do you clean data before loading it into Power BI?,Power Query,Report view,DAX Studio,The Filters pane,"Power Query is for removing blanks, changing types and shaping tables."
+BI02,Power BI,Easy,Charts and visuals,choice,Which visual is usually best for showing sales over months?,Line chart,Pie chart,Card,Gauge,A line makes the change over time easy to see.
+BI03,Power BI,Easy,DAX basics,choice,Which DAX formula gives total sales?,`SUM(Sales[Amount])`,`COUNT(Sales[Amount])`,`TOTAL(Sales[Amount])`,`ADD(Sales[Amount])`,SUM adds all the numbers in a column.
+BI04,Power BI,Medium,DAX basics,choice,What is the main difference between a measure and a calculated column?,"A measure is worked out when the visual is shown, a column is stored for each row","A measure is stored for each row, a column is worked out when the visual is shown",A measure works only on text,There is no difference,Measures react to slicers and filters. Calculated columns are filled when data is refreshed.
+BI05,Power BI,Medium,CALCULATE and filters,choice,What does CALCULATE do?,Works out an expression after changing the filters,Creates a new calculated table from two tables,Sorts a column,Refreshes the data,"Example: CALCULATE(SUM(Sales[Amount]), Sales[City] = ""Delhi"")"
+BI06,Power BI,Medium,DAX basics,choice,"Why use DIVIDE(a, b) instead of a / b?",It handles division by zero safely,It is needed for whole numbers,It rounds the answer,It ignores slicers,"DIVIDE returns blank, or a value you choose, when b is zero."
+BI07,Power BI,Medium,Data modelling,choice,"In a star schema, what does the fact table usually hold?","Events with numbers, such as sales","Descriptions, such as product names and colours",Only colours and themes,Only dates,"Dimension tables, such as Product or Customer, describe the events in the fact table."
+BI08,Power BI,Medium,Charts and visuals,choice,What is a slicer?,A filter that people can click on the report page,A button that splits one table into two tables,A type of relationship,A DAX function,"Slicers let the reader choose, for example, a year or a city."
+BI09,Power BI,Hard,Advanced DAX,choice,When do you need SUMX instead of SUM?,When you must calculate something for each row first,When the column has more than a million rows,When the column is text,When there is only one row,"Example: SUMX(Sales, Sales[Qty] * Sales[Price]) multiplies row by row, then adds."
+BI10,Power BI,Hard,CALCULATE and filters,choice,What does ALL(Sales[City]) do inside CALCULATE?,Removes the filter on City,Selects only the first city,Adds every city as a column,Counts the cities,This is how you work out a share of the total: city sales divided by sales for all cities.
+XL01,Excel,Easy,Basics,choice,Which formula adds the cells A1 to A5?,`=SUM(A1:A5)`,`=ADD(A1:A5)`,"`=SUM(A1,A5)`",`=TOTAL(A1:A5)`,A colon means a range. A comma would add only A1 and A5.
+XL02,Excel,Easy,Basics,choice,What does the $ sign do in $A$1?,Keeps the cell fixed when you copy the formula,Shows the value as money when you copy the formula,Hides the cell,Locks the cell with a password,This is called an absolute reference.
+XL03,Excel,Easy,IF and counting,choice,Which formula counts cells that contain numbers?,`=COUNT(A1:A10)`,`=COUNTA(A1:A10)`,`=COUNTBLANK(A1:A10)`,`=SUM(A1:A10)`,"COUNTA counts every cell that is not empty, including text."
+XL04,Excel,Easy,IF and counting,choice,"A1 is 45. What does =IF(A1>=40,""Pass"",""Fail"") show?",Pass,Fail,TRUE,45,"45 is at least 40, so IF returns the first answer."
+XL05,Excel,Medium,IF and counting,choice,Which formula adds the amounts in B only where A says Food?,"`=SUMIF(A:A,""Food"",B:B)`","`=SUMIF(B:B,""Food"",A:A)`","`=COUNTIF(A:A,""Food"")`","`=SUM(A:A,""Food"",B:B)`","The order is: where to look, what to look for, what to add."
+XL06,Excel,Medium,Lookups,choice,"In VLOOKUP, what does FALSE as the last part mean?",Find an exact match,Find the closest match,Return FALSE when found,Search from the bottom,For names and IDs you nearly always want an exact match.
+XL07,Excel,Medium,Lookups,choice,What can XLOOKUP do that VLOOKUP cannot do by itself?,Look to the left of the search column,Look for text instead of numbers,Search for text,Work on another sheet,VLOOKUP returns only columns to the right of the one it searches.
+XL08,Excel,Medium,Lookups,choice,What does the #N/A error usually mean in a lookup?,The value was not found,The column is too narrow,You divided by zero,The formula name is wrong,"Check for extra spaces, or numbers stored as text."
+XL09,Excel,Medium,PivotTables,choice,What is the quickest way to total sales by city and by month?,A PivotTable,Conditional formatting,Data validation,Freeze Panes,"Drag City to Rows, Month to Columns and Sales to Values."
+XL10,Excel,Hard,IF and counting,choice,Which formula shows 0 instead of an error when A1/B1 fails?,"`=IFERROR(A1/B1,0)`","`=IF(A1/B1,0)`","`=ERROR(A1/B1,0)`",`=ISERROR(A1/B1)`,"IFERROR returns the first part, or the second part if there is an error."
+SQL11,SQL,Easy,Grouping,write,"Show every **city** where we have customers, **without repeats**.",SELECT DISTINCT city FROM customers,,,,DISTINCT removes repeated values.
+SQL12,SQL,Easy,Filtering,write,Show the **id** and **amount** of orders **from 1000 to 5000** (both included).,"SELECT id, amount FROM orders WHERE amount BETWEEN 1000 AND 5000",,,,BETWEEN includes both ends.
+SQL13,SQL,Easy,Filtering,write,Show the **name** of customers whose name **starts with A**.,SELECT name FROM customers WHERE name LIKE 'A%',,,,% means any letters after the A.
+SQL14,SQL,Easy,Grouping,write,Show the **total amount** of all **Paid** orders.,SELECT SUM(amount) FROM orders WHERE status = 'Paid',,,,"WHERE filters first, then SUM adds what is left."
+SQL15,SQL,Easy,Sorting,write,"Show the **product** and **amount** of the **3 biggest orders**, biggest first.","SELECT product, amount FROM orders ORDER BY amount DESC LIMIT 3",,,,"Sort from big to small, then keep 3 rows. SQL Server uses TOP 3 instead of LIMIT."
+SQL16,SQL,Easy,Grouping,write,"Show each **department** and its **average salary**, rounded to 2 decimals.","SELECT department, ROUND(AVG(salary), 2) FROM employees GROUP BY department",,,,"One group for each department, then AVG inside it."
+SQL17,SQL,Easy,Filtering,write,Show the **name** and **department** of employees in **IT or Sales**.,"SELECT name, department FROM employees WHERE department IN ('IT', 'Sales')",,,,IN is shorter than writing OR many times.
+SQL18,SQL,Medium,Grouping,write,"Show each **city** with **more than one customer**, and the **number of customers**.","SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*) > 1",,,,HAVING filters groups. This pattern is also how you find duplicates.
+SQL19,SQL,Medium,Grouping,write,"Show each **product** ordered **more than once**, and **how many times**.","SELECT product, COUNT(*) FROM orders GROUP BY product HAVING COUNT(*) > 1",,,,"Group, count, then keep counts above 1."
+SQL20,SQL,Medium,Joins,write,Show **every** customer's **name** and their **number of orders**. Customers without orders should show 0.,"SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name",,,,"COUNT(o.id) skips NULL, so it gives 0. COUNT(*) would wrongly give 1."
+SQL21,SQL,Medium,Filtering,write,Show the **name** of employees who have **no manager**.,SELECT name FROM employees WHERE manager_id IS NULL,,,,"Use IS NULL, never = NULL."
+SQL22,SQL,Medium,Joins,write,Show each employee's **name** and their **manager's name**. Leave out people without a manager.,"SELECT e.name, m.name FROM employees e JOIN employees m ON e.manager_id = m.id",,,,This is a self join: the same table is used twice with different short names.
+SQL23,SQL,Medium,CASE WHEN,write,"Show each order's **id** and a label: **High** if the amount is 5000 or more, otherwise **Low**.","SELECT id, CASE WHEN amount >= 5000 THEN 'High' ELSE 'Low' END FROM orders",,,,CASE is SQL's version of IF.
+SQL24,SQL,Medium,Joins,write,Show the **name** of employees who earn **more than their manager**.,SELECT e.name FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary,,,,"A self join puts both salaries on one row, so you can compare them."
+SQL25,SQL,Medium,Subqueries,write,Show the **id** and **amount** of orders **above the average** order amount.,"SELECT id, amount FROM orders WHERE amount > (SELECT AVG(amount) FROM orders)",,,,The subquery finds the average first.
+SQL26,SQL,Medium,Joins,write,Show each **city** and its **total amount from Paid orders**. Leave out cities with none.,"SELECT c.city, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'Paid' GROUP BY c.city",,,,"Join to get the city, filter, then group."
+SQL27,SQL,Medium,Filtering,write,**How many orders** were placed in **October 2026**? Dates look like 2026-10-03.,SELECT COUNT(*) FROM orders WHERE order_date BETWEEN '2026-10-01' AND '2026-10-31',,,,"If the column also stores a time, use >= the 1st and < the 1st of the next month."
+SQL28,SQL,Medium,Grouping,write,What **percentage** of orders are **Paid**? Round to 2 decimals.,"SELECT ROUND(100.0 * SUM(CASE WHEN status = 'Paid' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM orders",,,,"Use 100.0, not 100. In some databases, whole numbers lose the decimals."
+SQL29,SQL,Medium,Grouping,write,"Show each **month** (like 2026-10) and its **total order amount**. Hint: `substr(order_date, 1, 7)` gives the month.","SELECT substr(order_date, 1, 7), SUM(amount) FROM orders GROUP BY substr(order_date, 1, 7)",,,,"MySQL also has DATE_FORMAT, and PostgreSQL has DATE_TRUNC."
+SQL30,SQL,Medium,Grouping,write,"Show each **department** whose **total salary is above 1,50,000**, and that total.","SELECT department, SUM(salary) FROM employees GROUP BY department HAVING SUM(salary) > 150000",,,,"The condition is about a total, so it goes in HAVING."
+SQL31,SQL,Hard,CTEs,write,Use a **CTE**. Show the **name** and **total Paid amount** of customers whose total is **above 10000**.,"WITH totals AS (SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'Paid' GROUP BY customer_id) SELECT c.name, t.total FROM totals t JOIN customers c ON c.id = t.customer_id WHERE t.total > 10000",,,,"A CTE gives a name to a small result, so the main query stays easy to read."
+SQL32,SQL,Hard,Window functions,write,"Show the **department**, **name** and **salary** of the **highest paid** person in each department. If two people tie, show both.","WITH ranked AS (SELECT department, name, salary, RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS place FROM employees) SELECT department, name, salary FROM ranked WHERE place = 1",,,,PARTITION BY starts a new ranking for each department. ROW_NUMBER would lose people who tie.
+SQL33,SQL,Hard,Window functions,write,Show each order's **id** and the **running total** of amount in date order.,"SELECT id, SUM(amount) OVER (ORDER BY order_date) FROM orders",,,,SUM with OVER keeps every row and adds up as it goes.
+SQL34,SQL,Hard,Window functions,write,Show each customer's **name** and the **product in their latest order**. Leave out customers without orders.,"WITH numbered AS (SELECT customer_id, product, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS n FROM orders) SELECT c.name, x.product FROM numbered x JOIN customers c ON c.id = x.customer_id WHERE x.n = 1",,,,"Number each customer's orders from newest to oldest, then keep number 1."
+SQL35,SQL,Hard,Window functions,write,"Show each order's **id**, **amount**, and the **amount of the order before it** by date.","SELECT id, amount, LAG(amount) OVER (ORDER BY order_date) FROM orders",,,,"LAG looks at the row before. The first order has nothing before it, so it shows NULL."
+SQL36,SQL,Hard,Window functions,write,"Show the **department**, **name** and **salary** of people with the **second highest salary** in their department. Include ties.","WITH ranked AS (SELECT department, name, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS place FROM employees) SELECT department, name, salary FROM ranked WHERE place = 2",,,,"DENSE_RANK never skips a number, so place 2 always means the second highest salary."
+SQL37,SQL,Hard,CTEs,write,"Use **CTEs**. Find each customer's total Paid amount, then show the **name** and **total** of those **above the average total**. Count only customers with Paid orders.","WITH totals AS (SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'Paid' GROUP BY customer_id), average AS (SELECT AVG(total) AS avg_total FROM totals) SELECT c.name, t.total FROM totals t JOIN customers c ON c.id = t.customer_id JOIN average a ON t.total > a.avg_total",,,,"The second CTE can use the first one. This is the average of totals, not of orders."
+SQL38,SQL,Hard,Subqueries,write,"Show each **department** and its **share of all salaries** as a percentage, rounded to 2 decimals.","SELECT department, ROUND(100.0 * SUM(salary) / (SELECT SUM(salary) FROM employees), 2) FROM employees GROUP BY department",,,,The subquery gives the grand total for every group to divide by.
+SQL39,SQL,Hard,CTEs,write,"Use a **recursive CTE** to make the numbers **1 to 5**, one on each row.",WITH RECURSIVE numbers AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM numbers WHERE n < 5) SELECT n FROM numbers,,,,It starts at 1 and keeps adding 1 until WHERE stops it.
+SQL40,SQL,Hard,Subqueries,write,Show the **name** of customers who ordered in **both October and November 2026**.,SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.order_date LIKE '2026-10%') AND EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.order_date LIKE '2026-11%'),,,,"WHERE month = Oct AND month = Nov on one row can never be true, so you need two checks."
+SQL41,SQL,Hard,Window functions,write,"Show each order's **id**, **amount** and **rank** by amount, with the biggest as 1. Orders that tie get the same rank, and the next number is skipped.","SELECT id, amount, RANK() OVER (ORDER BY amount DESC) FROM orders",,,,"RANK skips after a tie, DENSE_RANK does not, and ROW_NUMBER never ties."
+SQL42,SQL,Hard,Window functions,write,"Show each employee's **name** and **how far their salary is from their department's average** (salary minus average), rounded to 2 decimals.","SELECT name, ROUND(salary - AVG(salary) OVER (PARTITION BY department), 2) FROM employees",,,,A window function keeps each person's row. GROUP BY would lose it.
+SQL43,SQL,Hard,CTEs,write,"Use a **recursive CTE** to show each employee's **name** and **level**. People without a manager are level 1, those who report to them are level 2, and so on.","WITH RECURSIVE levels AS (SELECT id, name, 1 AS level FROM employees WHERE manager_id IS NULL UNION ALL SELECT e.id, e.name, l.level + 1 FROM employees e JOIN levels l ON e.manager_id = l.id) SELECT name, level FROM levels",,,,"Start at the top, then keep joining the people below."
+SQL44,SQL,Hard,Window functions,write,"Show each **month** (like 2026-10), its **total amount**, and the **change from the month before**.","WITH months AS (SELECT substr(order_date, 1, 7) AS month, SUM(amount) AS total FROM orders GROUP BY substr(order_date, 1, 7)) SELECT month, total, total - LAG(total) OVER (ORDER BY month) FROM months",,,,"First total each month in a CTE, then compare it with LAG."
+SQL45,SQL,Easy,Joins,choice,What does an INNER JOIN keep?,Only rows that match in both tables,Every row from the left table,Every row from both tables,Only rows that do not match,Use LEFT JOIN when you also need the rows without a match.
+SQL46,SQL,Easy,Tables and design,choice,What is a primary key?,A column that identifies each row and is never empty,A column that sorts the table and can be empty,A password for the table,A column used only for sorting,"For example, order id. It cannot repeat or be NULL."
+SQL47,SQL,Easy,Tables and design,choice,What does a foreign key do?,Links a row to a row in another table,Stops other people from seeing a row,Sorts the table,Removes repeated rows,orders.customer_id points to customers.id.
+SQL48,SQL,Easy,Sorting,choice,Which word sorts the result?,`ORDER BY`,`SORT BY`,`GROUP BY`,`ARRANGE`,It sorts from small to big unless you add DESC.
+SQL49,SQL,Easy,Grouping,choice,What does COUNT(*) count?,"All rows, even those with NULL",Only the rows without any NULL,Only different values,Only number columns,COUNT(column) skips NULL values.
+SQL50,SQL,Easy,Tables and design,choice,Which command changes values that already exist in a table?,`UPDATE`,`INSERT`,`ALTER`,`SELECT`,"ALTER changes the table's structure, not its values."
+SQL51,SQL,Easy,Filtering,choice,What happens if you run DELETE FROM orders without WHERE?,Every row is deleted,Nothing happens,Only the first row is deleted,The table itself is removed,Always write and test the WHERE part as a SELECT first.
+SQL52,SQL,Easy,Filtering,choice,What does `LIKE '%shoe%'` find?,Any text that contains shoe,Text that starts with shoe,Text that ends with shoe,Only the exact word shoe,% on both sides means anything before and after.
+SQL53,SQL,Medium,Tables and design,choice,What is the difference between UNION and UNION ALL?,"UNION removes repeated rows, UNION ALL keeps them","UNION keeps repeated rows, UNION ALL removes them","UNION joins columns, UNION ALL joins rows",UNION ALL sorts the result,UNION ALL is usually faster because it does not look for repeats.
+SQL54,SQL,Medium,Grouping,choice,A column has 10 rows and 3 of them are NULL. What does COUNT(column) give?,7,10,3,NULL,COUNT(column) ignores NULL. COUNT(*) would give 10.
+SQL55,SQL,Medium,Grouping,choice,"Which part runs first?
+```sql
+SELECT city, COUNT(*)
+FROM customers
+WHERE id > 2
+GROUP BY city
+ORDER BY city
+```",`FROM`,`SELECT`,`WHERE`,`ORDER BY`,"The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY."
+SQL56,SQL,Medium,Grouping,choice,Why does `WHERE SUM(amount) > 100` give an error?,WHERE runs before the groups are made,SUM runs only after ORDER BY,SUM works only on decimals,100 should be in quotes,Use HAVING SUM(amount) > 100 instead.
+SQL57,SQL,Medium,Filtering,choice,"What does `COALESCE(phone, 'Not given')` do?",Shows 'Not given' when phone is NULL,Deletes rows without a phone,Joins phone with 'Not given',Checks that phone is a number,It returns the first value that is not NULL.
+SQL58,SQL,Medium,Tables and design,choice,"What is the difference between DELETE, TRUNCATE and DROP?","DELETE removes chosen rows, TRUNCATE empties the table, DROP removes the table","DELETE removes the table, TRUNCATE removes chosen rows, DROP empties the table","DROP empties the table, TRUNCATE removes the table","DELETE removes the table, DROP removes rows",Only DELETE can use WHERE.
+SQL59,SQL,Medium,CTEs,choice,What is a CTE?,A named result you can use in the same query,A table that is saved in the database for ever,A type of index,A rule that checks data,You write it with WITH name AS (...).
+SQL60,SQL,Medium,Joins,choice,Table A has 3 rows and B has 4. How many rows does A CROSS JOIN B give?,12,7,4,3,A cross join pairs every row with every row: 3 × 4.
+SQL61,SQL,Medium,Tables and design,choice,What is a view?,A saved query you can use like a table,A full copy of a table that never changes,A chart of the data,A backup,"A normal view stores the query, not the data."
+SQL62,SQL,Medium,Joins,choice,Customers has 5 rows and each customer has 2 orders. How many rows does customers JOIN orders give?,10,5,2,7,Each customer appears once for each order. This is why totals can double by mistake.
+SQL63,SQL,Medium,Joins,choice,What does a FULL OUTER JOIN keep?,"Matching rows, plus unmatched rows from both tables",All rows from the left table and only matches from the right,Only unmatched rows,Every possible pair of rows,MySQL has no FULL OUTER JOIN. You can combine a LEFT and a RIGHT JOIN with UNION.
+SQL64,SQL,Medium,Filtering,choice,What is `10 / NULL` in SQL?,NULL,0,10,It is always an error,Any calculation with an unknown value gives an unknown answer.
+SQL65,SQL,Medium,Speed,choice,Why use an index?,To find rows faster,To save storage space,To remove repeated rows,To hide columns,It works like the index at the back of a book.
+SQL66,SQL,Medium,Tables and design,choice,What is normalization?,Splitting data into tables so facts are not repeated,Joining all tables into one so queries need no joins,Changing text to capital letters,Making all numbers between 0 and 1,It stops problems such as one customer having two different addresses.
+SQL67,SQL,Hard,Window functions,choice,"Marks are 90, 90 and 80. What does DENSE_RANK() give them, highest first?","1, 1, 2","1, 1, 3","1, 2, 3","2, 2, 1",DENSE_RANK does not skip a number after a tie.
+SQL68,SQL,Hard,Window functions,choice,What does PARTITION BY do in a window function?,"Starts the calculation again for each group, but keeps every row","Joins the rows of each group into one row, like GROUP BY",Splits the table into files,Removes rows outside the group,GROUP BY makes one row for each group. PARTITION BY keeps them all.
+SQL69,SQL,Hard,Window functions,choice,Which function gets a value from the next row?,`LEAD()`,`LAG()`,`NEXT()`,`FIRST_VALUE()`,LAG looks back and LEAD looks ahead.
+SQL70,SQL,Hard,Subqueries,choice,What can go wrong with `NOT IN (subquery)`?,"If the subquery returns a NULL, you get no rows","If the subquery returns numbers, it gives an error",It works only on numbers,It ignores WHERE,NOT EXISTS is safer because it does not have this problem.
+SQL71,SQL,Hard,Subqueries,choice,What is a correlated subquery?,A subquery that uses a value from the outer query,"A subquery that runs once, before the outer query starts",Two queries joined by UNION,A subquery inside FROM,"It may run again for each outer row, so it can be slow."
+SQL72,SQL,Hard,Speed,choice,Why can too many indexes be a problem?,They slow down adding and changing rows,They make every SELECT return repeated rows,They delete old rows,They allow repeated keys,Every index must be updated when the data changes.
+SQL73,SQL,Hard,Window functions,choice,Where can you filter the result of ROW_NUMBER() in most databases?,In an outer query or after a CTE,In the WHERE of the same query,In GROUP BY,In ON,"WHERE runs before window functions, so the number does not exist yet."
+SQL74,SQL,Hard,CTEs,choice,How is a CTE different from a temporary table?,"A CTE lasts for one query, a temporary table can be reused in the session","A CTE is saved in the database, a temporary table lasts for one query only",A temporary table cannot be joined,They are the same,Use a temporary table when many queries need the same result.
+SQL75,SQL,Hard,Joins,choice,"In a LEFT JOIN, what happens if you put a condition on the right table in WHERE?","Rows without a match are removed, so it acts like an INNER JOIN",Rows without a match are kept and shown twice in the result,It becomes a FULL JOIN,The left table's rows repeat,Put the condition in ON if you want to keep every left row. Checking IS NULL is the exception.
+SQL76,SQL,Hard,Window functions,choice,Which one keeps only one row from each set of duplicates?,"ROW_NUMBER() partitioned by the repeated columns, then keep 1","RANK() partitioned by the primary key, then keep all of them",COUNT(*) with HAVING = 1,UNION ALL with the same table,HAVING COUNT(*) = 1 would drop the repeated rows completely.
+SQL77,SQL,Hard,Window functions,choice,What does `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` help you make?,A 3-row moving average,A total of the whole table,A ranking,A self join,It uses this row and the two before it.
+SQL78,SQL,Hard,Tables and design,choice,What does a transaction guarantee when you use COMMIT and ROLLBACK?,"All the changes happen, or none of them do","All the changes happen, even when one of them fails",Nobody can read the table,Data is backed up,Example: money must not leave one account without reaching the other.
+SQL79,SQL,Hard,Speed,choice,Your query is slow. What should you do first?,Look at the execution plan,Add an index to every column,Add DISTINCT,Rewrite it in Python,"EXPLAIN shows where the time goes, for example a full table scan."
+SQL80,SQL,Hard,Speed,choice,Which two are usually faster than `SELECT *` on a huge table?,"Choosing only the columns you need, and filtering early","Selecting every column first, and filtering at the end","Using more joins, and more subqueries","Using LIKE '%x%', and UNION",Less data read means less work.
+PY11,Python,Easy,Basics,choice,"What does this print?
+```python
+print(""data""[0])
+```",`d`,`a`,`data`,An error,Counting starts from 0.
+PY12,Python,Easy,Basics,choice,"What does this print?
+```python
+print(10 % 3)
+```",`1`,`3`,`3.33`,`0`,% gives the remainder.
+PY13,Python,Easy,Basics,choice,"What does this print?
+```python
+print(""sql"".upper())
+```",`SQL`,`sql`,`Sql`,An error,upper changes every letter to a capital.
+PY14,Python,Easy,Basics,choice,"What does this print?
+```python
+x = ""25""
+print(int(x) + 5)
+```",`30`,`255`,`25 5`,An error,int changes the text to a number first.
+PY15,Python,Easy,Lists and dictionaries,choice,"What does this print?
+```python
+nums = [1, 2, 3, 4]
+print(nums[1:3])
+```","`[2, 3]`","`[1, 2, 3]`","`[2, 3, 4]`","`[1, 2]`",A slice starts at the first number and stops before the second.
+PY16,Python,Easy,Lists and dictionaries,choice,Which one can you NOT change after making it?,A tuple,A list,A dictionary,A set,"Tuples use round brackets, like (1, 2)."
+PY17,Python,Easy,Lists and dictionaries,choice,"What does this print?
+```python
+print(len({1, 2, 2, 3}))
+```",`3`,`4`,`2`,An error,A set keeps each value only once.
+PY18,Python,Easy,Loops and functions,choice,What does `def` do?,Makes a function,Deletes a variable,Starts a loop,Defines a comment,"Example: def add(a, b):"
+PY19,Python,Easy,Loops and functions,choice,"What does this print?
+```python
+for i in range(1, 4):
+    print(i, end="" "")
+```",`1 2 3`,`1 2 3 4`,`0 1 2 3`,`1 4`,range stops before the last number.
+PY20,Python,Medium,Loops and functions,choice,"What does this print?
+```python
+def add(a, b=10):
+    return a + b
+
+print(add(5))
+```",`15`,`5`,`510`,An error,"b uses its default value, 10."
+PY21,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+words = [""sql"", ""python"", ""bi""]
+print(sorted(words, key=len))
+```","`['bi', 'sql', 'python']`","`['bi', 'python', 'sql']`","`['python', 'sql', 'bi']`","`['sql', 'python', 'bi']`","key=len sorts by length, not by letters."
+PY22,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+a = [3, 1, 2]
+print(a.sort())
+```",`None`,"`[1, 2, 3]`","`[3, 1, 2]`",An error,sort changes the list itself and returns None. sorted(a) returns a new list.
+PY23,Python,Medium,Loops and functions,choice,"What does this print?
+```python
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print(""Oops"")
+```",`Oops`,`0`,`inf`,The program stops with an error,except catches the error so the program can go on.
+PY24,Python,Medium,Basics,choice,"What does this print?
+```python
+print(""a,b,c"".split("",""))
+```","`['a', 'b', 'c']`",`a b c`,"`['a,b,c']`","`('a', 'b', 'c')`",split cuts text into a list.
+PY25,Python,Medium,Loops and functions,choice,"What does this print?
+```python
+x = 5
+
+def change():
+    x = 10
+
+change()
+print(x)
+```",`5`,`10`,`None`,An error,"The x inside the function is a different, local variable."
+PY26,Python,Medium,Lists and dictionaries,choice,"What does this print?
+```python
+print([n for n in [1, 2, 3, 4] if n % 2 == 0])
+```","`[2, 4]`","`[1, 3]`","`[True, False]`","`[0, 0]`",The if part keeps only even numbers.
+PY27,Python,Medium,Data cleaning,choice,What does `df.isna().sum()` show?,The number of empty values in each column,The number of rows in the whole table,The number of rows,The rows that are empty,It is one of the first checks to do on new data.
+PY28,Python,Medium,Data cleaning,choice,What does `df.drop_duplicates()` do to df if you don't save the result?,"Nothing, because it returns a new table",Removes repeated rows from df straight away,Removes repeated columns,Deletes df,Write df = df.drop_duplicates() to keep the change.
+PY29,Python,Medium,Data cleaning,choice,"What does this print?
+```python
+import pandas as pd
+s = pd.Series([10, None, 20])
+print(s.mean())
+```",`15.0`,`10.0`,`nan`,An error,"Pandas skips empty values, so it divides by 2, not 3."
+PY30,Python,Medium,Pandas basics,choice,What is the difference between `loc` and `iloc`?,"loc uses labels, iloc uses positions","loc uses positions, iloc uses labels","loc is for rows, iloc is for columns",There is no difference,"df.iloc[0] is always the first row, whatever its label."
+PY31,Python,Medium,Data cleaning,choice,Which line changes a text column to dates?,"`pd.to_datetime(df[""day""])`","`df[""day""].convert(""datetime"")`","`pd.date(df[""day""])`","`df[""day""].to_int()`","For Indian dates such as 05/11/2026, add dayfirst=True."
+PY32,Python,Medium,Data cleaning,choice,Which line fills empty amounts with 0?,"`df[""amount""] = df[""amount""].fillna(0)`","`df[""amount""] = df[""amount""].dropna(0)`","`df[""amount""] = 0`","`df.replace(""amount"", 0)`",First ask whether 0 is right. An unknown amount is not always zero.
+PY33,Python,Hard,Loops and functions,choice,"What does this print?
+```python
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+add_item(1)
+print(add_item(2))
+```","`[1, 2]`",`[2]`,`[1]`,An error,The default list is made once and shared by every call. Use items=None instead.
+PY34,Python,Hard,Lists and dictionaries,choice,"What does this print?
+```python
+import copy
+a = [[1], [2]]
+b = copy.copy(a)
+b[0].append(9)
+print(a)
+```","`[[1, 9], [2]]`","`[[1], [2]]`","`[[9], [2]]`",An error,A shallow copy shares the inner lists. deepcopy copies them too.
+PY35,Python,Hard,Grouping and joining,choice,"What does this print?
+```python
+import pandas as pd
+left = pd.DataFrame({""id"": [1, 2]})
+right = pd.DataFrame({""id"": [1, 1, 3]})
+print(len(left.merge(right, on=""id"", how=""left"")))
+```",`3`,`2`,`4`,`5`,"id 1 matches twice, and id 2 is kept without a match: 2 + 1."
+PY36,Python,Hard,Loops and functions,choice,What does a generator (a function with `yield`) help you save?,"Memory, because it gives one value at a time","Time, because it runs all the code twice as fast",Your code to GitHub,The results in a database,It is useful for reading very large files.
+PY37,Python,Hard,Pandas basics,choice,Which is usually fastest for a big Pandas column?,"`df[""a""] * 2`","`df[""a""].apply(lambda x: x * 2)`","`for i, row in df.iterrows(): ...`","`[x * 2 for x in df[""a""]]`",Working on the whole column at once uses fast code inside Pandas.
+PY38,Python,Hard,Grouping and joining,choice,"What does `df.pivot_table(index=""city"", columns=""month"", values=""amount"", aggfunc=""sum"")` make?","Cities as rows, months as columns, total amount inside","Months as rows, cities as columns, average amount inside",One total for the whole table,A chart,It works like an Excel PivotTable.
+PY39,Python,Hard,Grouping and joining,choice,"What does `groupby(""city"")[""amount""].transform(""sum"")` give?",The city's total next to every row,One row for each city,The total of the whole table,The sorted cities,"transform keeps the same number of rows, so you can work out each row's share."
+PY40,Python,Hard,Pandas basics,choice,Your CSV is too big for your computer's memory. What can you do in Pandas?,Read it in parts with chunksize,Rename it to .xlsx,Open it with print(),Use df.head() after loading,You can also read only the columns you need with usecols.
+BI11,Power BI,Easy,Charts and visuals,choice,What does a card visual show?,One important number,A table of all rows,A map,A list of filters,Good for total sales or number of orders.
+BI12,Power BI,Easy,DAX basics,choice,Which formula counts different customers?,`DISTINCTCOUNT(Sales[CustomerID])`,`COUNTROWS(Sales[CustomerID])`,`SUM(Sales[CustomerID])`,`UNIQUE(Sales[CustomerID])`,COUNT would count the same customer many times.
+BI13,Power BI,Easy,Sharing and speed,choice,What are the three main views in Power BI Desktop?,"Report, Table (Data) and Model","File, Edit and View","Rows, Columns and Values","Home, Insert and Format","Build visuals in Report, see rows in Table, and connect tables in Model."
+BI14,Power BI,Easy,Sharing and speed,choice,Where do you publish a report so others can see it?,Power BI Service,Power Query,DAX Studio,The Model view,"It opens in a browser, and you can control who has access."
+BI15,Power BI,Easy,Charts and visuals,choice,Which chart is usually best for comparing sales of 8 products?,Bar chart,Pie chart,Gauge,Card,Lengths are easier to compare than slices of a circle.
+BI16,Power BI,Easy,DAX basics,choice,What does DAX stand for?,Data Analysis Expressions,Data Access Extension,Direct Analysis Excel,Dashboard and Axis,It is the formula language of Power BI.
+BI17,Power BI,Easy,DAX basics,choice,What does COUNTROWS(Sales) give?,The number of rows in Sales,The number of columns in Sales,The total of all numbers,The number of tables,It respects the filters on the page.
+BI18,Power BI,Medium,Power Query,choice,"In Power Query, what is the difference between Merge and Append?","Merge adds columns by matching, Append adds rows below","Merge adds rows below, Append adds columns by matching",Both add rows,Both delete duplicates,Merge is like a SQL JOIN. Append is like UNION ALL.
+BI19,Power BI,Medium,Data modelling,choice,Which relationship is most common between a Customer table and a Sales table?,One to many,Many to many,One to one,None,One customer can have many sales.
+BI20,Power BI,Medium,Charts and visuals,choice,What is drill-through?,Going to a detail page about the item you clicked,Going down from year to month in the same chart,Refreshing a table,Making a hole in a chart,Example: right-click a city to open a page about only that city.
+BI21,Power BI,Medium,Data modelling,choice,What is the difference between Import and DirectQuery?,"Import stores a copy of the data, DirectQuery asks the source each time","Import asks the source each time, DirectQuery stores a copy of the data",Import is only for Excel,DirectQuery cannot use filters,Import is usually faster. DirectQuery suits very large or always-changing data.
+BI22,Power BI,Medium,Dates,choice,Why do you need a date table?,For time calculations such as year to date,For showing today's date on every page,To make the file smaller,To sort text columns,"It should have every day, with no gaps, and be marked as a date table."
+BI23,Power BI,Medium,Dates,choice,Which formula gives sales from the start of the year until now?,"`TOTALYTD(SUM(Sales[Amount]), 'Date'[Date])`","`TOTALMTD(SUM(Sales[Amount]), 'Date'[Date])`",`YEAR(Sales[Amount])`,`COUNT('Date'[Date])`,YTD means year to date.
+BI24,Power BI,Medium,Dates,choice,What does `SAMEPERIODLASTYEAR('Date'[Date])` help you do?,Compare with the same time last year,Compare with the month before this one,Delete old dates,Find leap years,Use it inside CALCULATE to get last year's sales.
+BI25,Power BI,Medium,Advanced DAX,choice,What does RELATED do?,Gets a value from a connected table,Creates a new relationship between tables,Finds similar rows,Lists all tables,Often used in a calculated column in Sales to get a value from Product.
+BI26,Power BI,Medium,Dates,choice,"Your months are sorted April, August, December. How do you fix it?",Sort the month name by a month number column,Sort the month name from A to Z in the visual,Use a pie chart,Turn off sorting,Use Sort by column. Text is sorted by letters unless you do this.
+BI27,Power BI,Medium,Sharing and speed,choice,What is Row-Level Security for?,Showing each person only the rows they may see,Hiding a column from everyone who opens the report,Colouring rows,Backing up rows,Example: a Delhi manager sees only Delhi sales.
+BI28,Power BI,Medium,Charts and visuals,choice,What does conditional formatting do?,Changes colours based on values,Changes the data type of a value,Adds a filter,Joins two tables,Example: show negative profit in red.
+BI29,Power BI,Medium,Charts and visuals,choice,What is the difference between a page filter and a visual filter?,"A page filter changes the whole page, a visual filter changes one visual","A page filter changes one visual, a visual filter changes the whole page",They are the same,A visual filter changes every page,A report-level filter changes every page.
+BI30,Power BI,Medium,Power Query,choice,What does unpivot do in Power Query?,Turns columns into rows,Turns rows into columns,Deletes empty rows,Sorts the table,Useful when each month has its own column.
+BI31,Power BI,Medium,Charts and visuals,choice,What is a bookmark used for?,"Saving a view of the page, such as chosen filters",Saving a copy of the data before a refresh,Saving the file,Linking to a website only,You can connect bookmarks to buttons to switch views.
+BI32,Power BI,Hard,CALCULATE and filters,choice,What is the difference between row context and filter context?,"Row context is the current row, filter context is the filters in use","Row context is the filters in use, filter context is the current row","Row context is slicers, filter context is one row",They are only for text,Calculated columns have row context. Measures work in filter context.
+BI33,Power BI,Hard,CALCULATE and filters,choice,Which formula gives each city's share of total sales?,"`DIVIDE([Sales], CALCULATE([Sales], ALL(Sales[City])))`","`DIVIDE([Sales], CALCULATE([Sales], VALUES(Sales[City])))`",`SUM(Sales[City])`,`[Sales] * 100`,"ALL removes the city filter, so the bottom part is the total."
+BI34,Power BI,Hard,CALCULATE and filters,choice,What is different about ALLSELECTED compared with ALL?,It keeps the choices made in slicers,It removes every filter in the report,It selects all rows in Excel,It works only on dates,Use it when shares should add up to 100% of what the user selected.
+BI35,Power BI,Hard,Advanced DAX,choice,Why use VAR in a measure?,"To name a step, so it is easier to read and is not repeated",To store a value that people can change with a slicer on the page,To create a new table on the page,To change a value later in the measure,A VAR does not change after it is worked out.
+BI36,Power BI,Hard,Sharing and speed,choice,Your report is slow. What is a good first check?,"Performance Analyzer, to see which visual takes time","Model view, to see which table has the most columns",Adding more visuals,Making every column a measure,"Then remove unused columns, reduce visuals and simplify the slow measures."
+BI37,Power BI,Hard,Data modelling,choice,Why is a star schema usually better than one big flat table?,"It is simpler to filter, smaller and faster","It keeps everything in one table, so it is faster",It works without measures,It hides the data,"Facts in the middle, descriptions around them."
+BI38,Power BI,Hard,CALCULATE and filters,choice,The total row of your measure does not equal the sum of the rows. Why can this happen?,"The measure is worked out again for the total, not added up",The measure ignores the filters on the page in the total row,The visual is too small,Totals ignore all measures,Example: an average or distinct count. SUMX over the rows can fix it when you need a sum.
+BI39,Power BI,Hard,Advanced DAX,choice,What does USERELATIONSHIP do?,Uses an inactive relationship for one calculation,Creates a new active relationship for the whole model,Deletes a relationship,Shows who made the report,Useful when Sales has both an order date and a delivery date.
+BI40,Power BI,Hard,Data modelling,choice,What is a risk of filters going both ways in a relationship?,Unclear filter paths and slower reports,The tables can no longer be refreshed,Measures stop saving,Charts lose their colours,Keep filters in one direction unless you have a clear reason.
+XL11,Excel,Easy,IF and counting,choice,"What does COUNTIF(A1:A10,""Paid"") do?",Counts the cells that say Paid,Adds the cells that say Paid,Finds the first Paid,Changes cells to Paid,SUMIF adds. COUNTIF counts.
+XL12,Excel,Easy,Basics,choice,Which keyboard shortcut undoes your last action on Windows?,Ctrl + Z,Ctrl + Y,Ctrl + X,Ctrl + U,Ctrl + Y does it again.
+XL13,Excel,Easy,Basics,choice,What does ##### in a cell usually mean?,The column is too narrow,The formula is wrong,The value was not found,The cell is locked,Make the column wider. A negative date can also cause it.
+XL14,Excel,Easy,Text and dates,choice,Which formula joins A1 and B1 with a space?,"`=A1&"" ""&B1`",`=A1+B1`,"`=SUM(A1,B1)`","`=A1,B1`",TEXTJOIN is handy for joining many cells.
+XL15,Excel,Easy,Tools,choice,Which tool stops people from typing a wrong value?,Data validation,Conditional formatting,Freeze Panes,Text to Columns,It can also give you a dropdown list.
+XL16,Excel,Easy,Text and dates,choice,What does =TRIM(A1) do?,Removes extra spaces,Cuts the text in half,Removes numbers,Rounds the number,Extra spaces are a common reason why lookups fail.
+XL17,Excel,Medium,IF and counting,choice,Which formula adds sales where City is Delhi AND Month is May?,"`=SUMIFS(C:C,A:A,""Delhi"",B:B,""May"")`","`=SUMIF(C:C,""Delhi"",""May"")`","`=COUNTIFS(A:A,""Delhi"",B:B,""May"")`","`=SUM(C:C,""Delhi"",""May"")`","In SUMIFS, the column to add comes first."
+XL18,Excel,Medium,Lookups,choice,Why do people use INDEX and MATCH together?,To look up in any direction,To add numbers that match a rule,To remove duplicates,To protect a sheet,MATCH finds the position and INDEX returns the value there.
+XL19,Excel,Medium,Text and dates,choice,"A1 has ""INV-2026"". What does =RIGHT(A1,4) show?",2026,INV-,-202,6202,"RIGHT takes letters from the end, LEFT from the start."
+XL20,Excel,Medium,PivotTables,choice,You changed the source data but the PivotTable did not change. Why?,It needs a refresh,It is broken,PivotTables never change,The sheet is hidden,Right-click it and choose Refresh.
+XL21,Excel,Medium,Text and dates,choice,What does Text to Columns do?,Splits one column into several,Joins several columns into one,Turns text into a chart,Sorts text,Useful when a name and city are in one cell.
+XL22,Excel,Medium,Tools,choice,What is the benefit of making your data a Table (Ctrl + T)?,Formulas and charts grow when you add rows,The numbers can no longer be changed by others,It hides the formulas,It deletes blank rows,You can also write names such as Sales[Amount] in formulas.
+XL23,Excel,Medium,PivotTables,choice,"In a PivotTable, how do you show each city as a percentage of the total?","Show Values As, % of Grand Total","Summarize Values By, Average",Add a filter,Sort by city,You do not need to write a formula.
+XL24,Excel,Medium,Text and dates,choice,A number is left-aligned and SUM ignores it. What is the likely reason?,It is stored as text,It is too large,It is negative,The cell is protected,"Use VALUE, or Convert to Number."
+XL25,Excel,Medium,Text and dates,choice,Which formula shows the number of days between dates A1 and B1?,`=B1-A1`,`=DAYS(A1:B1)`,"`=DATE(B1,A1)`",`=COUNT(A1:B1)`,"Excel stores dates as numbers, so you can subtract them."
+XL26,Excel,Medium,Tools,choice,What does Power Query do in Excel?,Cleans and combines data in steps you can repeat,Draws charts that update every month by themselves,Sends emails,Checks spelling,"Next month, just refresh instead of cleaning by hand again."
+XL27,Excel,Hard,IF and counting,choice,"What does =SUMPRODUCT(A1:A3,B1:B3) do?","Multiplies each pair, then adds the results","Adds each pair, then multiplies the results",Multiplies the two totals,Counts matching pairs,Useful for quantity × price.
+XL28,Excel,Hard,Tools,choice,What does a macro do?,Repeats recorded or written steps automatically,Refreshes only the PivotTables in a file,Creates a backup,Finds duplicates only,Macros use VBA. Only run macros from people you trust.
+XL29,Excel,Hard,Tools,choice,Which formula shows a list without repeats in newer Excel?,`=UNIQUE(A2:A100)`,`=DISTINCT(A2:A100)`,`=FILTER(A2:A100)`,`=REMOVE(A2:A100)`,It updates by itself when the data changes.
+XL30,Excel,Hard,Tools,choice,What does What-If Goal Seek do?,Finds the input needed to reach a result you want,Finds the highest value you have reached in a column,Finds errors in formulas,Sorts goals by size,"Example: how many units must I sell to earn ₹50,000?"
+IN01,Interview,Easy,About you,speak,Tell me about yourself.,"Who you are now, in one line; One or two achievements with a result; The tools you use; Why this role fits you",,,,Keep it to about one minute. Don't read out your whole resume.
+IN02,Interview,Easy,About you,speak,Why do you want to be a data analyst?,A real moment that made you interested; What you like about solving problems with data; How your past work connects; What you want to learn next,,,,A small true story is stronger than 'I love data'.
+IN03,Interview,Easy,About you,speak,What does a data analyst do all day?,Understand the business question; Collect and clean data; Analyse and check it; Explain what was found and what to do,,,,Mention that cleaning data often takes a lot of the time.
+IN04,Interview,Easy,About you,speak,What are your strengths?,Choose two that fit the job; Give proof for each one; Say how it helps the team,,,,'I'm careful' is weak. 'I check totals against the source before I share a report' is strong.
+IN05,Interview,Easy,About you,speak,What is one weakness you are working on?,A real weakness that doesn't block the job; What you are doing about it; Progress so far,,,,Avoid 'I work too hard'.
+IN06,Interview,Easy,About you,speak,"Which tools do you use, and for what?",SQL to get data; Excel or Python to clean and analyse; Power BI to show it; One example where you used them together,,,,Don't only list tools. Say what you did with them.
+IN07,Interview,Easy,About you,speak,Where do you see yourself in a few years?,Skills you want to grow; A role that follows from this one; How the company benefits too,,,,Be honest and flexible. An exact job title isn't needed.
+IN08,Interview,Easy,About you,speak,Do you have any questions for us?,What would I work on in the first 3 months?; How does the team use data to decide things?; What makes someone successful here?,,,,Always ask at least one question.
+IN09,Interview,Medium,Business cases,speak,Sales fell by 20% last month. How would you find out why?,"Check that the data is complete and correct; Compare with last month and the same month last year; Break it down by product, city, channel and customer type; Look for causes such as price, stock, website problems or holidays; Share the likely reason and a next step",,,,Always check the data first. The 'fall' may be a missing file.
+IN10,Interview,Medium,Business cases,speak,How do you handle missing data?,"Find how much is missing and where; Ask why it is missing; Choose: leave it, fill it or remove it; Write down what you did and how it changes the result",,,,There is no single right way. Explain your reason.
+IN11,Interview,Medium,Business cases,speak,How do you check that your report is correct?,Compare totals with the source; Check row counts before and after joins; Test a few rows by hand; Look for repeated or impossible values; Ask someone to review it,,,,Give an example of a mistake you caught.
+IN12,Interview,Medium,Business cases,speak,Two reports show different sales numbers. What do you do?,"Compare the definitions, such as with or without tax or refunds; Compare the dates and filters; Check the source and refresh time; Find the first point where they differ; Agree on one definition and write it down",,,,Often both are 'right' but measure different things.
+IN13,Interview,Medium,Work situations,speak,How would you explain your analysis to someone who isn't technical?,Start with the answer; Use simple words and one clear chart; Say what it means for them; Suggest what to do next,,,,"Leave the method for the end, or for when they ask."
+IN14,Interview,Medium,Work situations,speak,"Your manager needs a report today, but the data has mistakes. What do you do?",Tell them early; Say what is reliable and what isn't; Offer a smaller correct version now; Give a time for the full version,,,,Never hide the problem.
+IN15,Interview,Medium,About you,speak,Tell me about a project you are proud of.,"The problem; What you did yourself; The tools and why; The result, with a number if you have a true one; What you would improve",,,,Say 'I' for your own work and 'we' for the team's.
+IN16,Interview,Medium,About you,speak,Tell me about a mistake you made at work.,"What happened, in short; How you fixed it; What you changed so it won't happen again",,,,Choose a real one. They want to see that you learn.
+IN17,Interview,Medium,Work situations,speak,You get three urgent requests at once. How do you choose?,Ask about deadlines and effect on the business; Agree on the order with your manager; Tell everyone when to expect theirs; Do quick important ones first,,,,Show that you talk to people and don't just work late.
+IN18,Interview,Medium,Business cases,speak,How do you choose the right chart?,"Start from the question; Line for time, bar for comparing; Avoid pie charts with many slices; Keep it simple and label it clearly",,,,Give one example from a dashboard you made.
+IN19,Interview,Medium,Business cases,speak,What would you track for an online shop?,Sales and number of orders; Average order value; How many visitors buy; Returning customers; Refunds and cancelled orders,,,,Choose a few and say what decision each one helps with.
+IN20,Interview,Medium,Business cases,speak,How do you clean a messy dataset?,"Look at rows, columns and types; Fix types and dates; Handle blanks and repeats; Make names consistent; Check impossible values; Keep the original file",,,,Say that you write down each step.
+IN21,Interview,Medium,Work situations,speak,"A stakeholder says, 'Just give me all the data.' How do you respond?",Ask what decision they need to make; Suggest the few numbers that help; Show a quick example; Check whether they may see that data,,,,"They usually want an answer, not a big file."
+IN22,Interview,Medium,About you,speak,Why should we hire you?,"Match two of their needs to your skills; Give proof for each; Show that you learn quickly, with an example",,,,Read the job description again before the interview.
+IN23,Interview,Hard,Work situations,speak,How would you design a dashboard for a sales manager?,Ask what decisions they make each day or week; Choose a few key numbers; Put the most important at the top; Add filters such as date and city; Test it with them and improve,,,,"Start with the person, not the charts."
+IN24,Interview,Hard,Business cases,speak,A new app feature was launched. How would you know if it worked?,"Define success before looking at data; Compare users with and without it, using an A/B test if possible; Check that the groups are similar and big enough; Look for bad side effects too; Say how sure you are",,,,More use after the launch does not prove that the feature caused it.
+IN25,Interview,Hard,Business cases,speak,Explain correlation and causation with an example.,Correlation: two things move together; Causation: one makes the other happen; Example: ice cream sales and heatstroke both rise in summer; An experiment helps prove a cause,,,,Say how this could mislead a business.
+IN26,Interview,Hard,Business cases,speak,Estimate how many cups of tea are sold in your city each day.,"Say your assumptions aloud; Break it into parts: people, share who buy, cups each; Do simple maths; Check whether the answer looks sensible",,,,"They mark your thinking, not the exact number."
+IN27,Interview,Hard,Business cases,speak,"The average order value rose, but total sales fell. How is that possible?","Total sales = number of orders × average value; The number of orders must have fallen more; Maybe small buyers left, or prices rose; Check by customer type and price",,,,"Write the formula first, then explain."
+IN28,Interview,Hard,Business cases,speak,When would you use the median instead of the average?,When a few very big or small values pull the average; Example: salaries or house prices; Median is the middle value; Show both if they are far apart,,,,"Give small numbers: 20, 25, 30 and 500."
+IN29,Interview,Hard,Work situations,speak,Your analysis goes against what your manager believes. What do you do?,Check your work again; Share it privately first; Show the evidence simply; Listen to what they know that the data doesn't; Suggest a way to test it,,,,"Be polite, but don't change the numbers."
+IN30,Interview,Hard,Business cases,speak,How would you match payments from your system with a bank's settlement file?,"Choose a common key, such as the transaction ID; Clean IDs, dates and amounts; Match, then list missing, extra, repeated and wrong amounts; Explain fees, refunds and timing gaps; Automate it and report only the exceptions",,,,"A good chance to talk about real work, without naming private details."

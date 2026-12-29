@@ -1,0 +1,198 @@
+[
+ {
+  "level": "Easy",
+  "title": "The lazy total",
+  "goal": "Add all the numbers. It should print 60.",
+  "code": "total = 0\nfor n in [10, 20, 30]:\n    total = n\nprint(total)",
+  "line": 3,
+  "fix": "    total = total + n",
+  "wrong": [
+   "    n = total",
+   "    total = 0",
+   "    total = n * n"
+  ],
+  "why": "total = n throws away the old total each time. You need to add to it."
+ },
+ {
+  "level": "Easy",
+  "title": "One short",
+  "goal": "Add the numbers from 1 to 5. It should print 15.",
+  "code": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+  "line": 2,
+  "fix": "for i in range(1, 6):",
+  "wrong": [
+   "for i in range(5):",
+   "for i in range(1, 4):",
+   "for i in range(2, 6):"
+  ],
+  "why": "range stops before the last number, so range(1, 5) never reaches 5."
+ },
+ {
+  "level": "Easy",
+  "title": "Text meets number",
+  "goal": "It should print Age: 25.",
+  "code": "age = 25\nprint(\"Age: \" + age)",
+  "line": 2,
+  "fix": "print(\"Age: \" + str(age))",
+  "wrong": [
+   "print(\"Age: \" + int(age))",
+   "print(\"Age: \" - age)",
+   "print(\"Age: + age\")"
+  ],
+  "why": "You can't join text and a number. str turns the number into text."
+ },
+ {
+  "level": "Easy",
+  "title": "Equal or equal?",
+  "goal": "It should print Pass when marks are 40.",
+  "code": "marks = 40\nif marks = 40:\n    print(\"Pass\")",
+  "line": 2,
+  "fix": "if marks == 40:",
+  "wrong": [
+   "if marks > 40:",
+   "if marks => 40:",
+   "if marks != 40:"
+  ],
+  "why": "One = stores a value. Two == compares values."
+ },
+ {
+  "level": "Easy",
+  "title": "Off the end",
+  "goal": "Print the last name. It should print Zoya.",
+  "code": "names = [\"Asha\", \"Ravi\", \"Zoya\"]\nprint(names[3])",
+  "line": 2,
+  "fix": "print(names[2])",
+  "wrong": [
+   "print(names[1])",
+   "print(names(2))",
+   "print(names[\"last\"])"
+  ],
+  "why": "Counting starts at 0, so the third name is number 2. names[-1] works too."
+ },
+ {
+  "level": "Medium",
+  "title": "The vanishing list",
+  "goal": "Sort the numbers. It should print [1, 2, 3].",
+  "code": "nums = [3, 1, 2]\nnums = nums.sort()\nprint(nums)",
+  "line": 2,
+  "fix": "nums.sort()",
+  "wrong": [
+   "sorted(nums)",
+   "nums = sort(nums)",
+   "nums = nums.sorted()"
+  ],
+  "why": "sort changes the list itself and returns None. Saving that None loses your list."
+ },
+ {
+  "level": "Medium",
+  "title": "Home too early",
+  "goal": "Add all the numbers. It should print 60.",
+  "code": "def add_all(nums):\n    total = 0\n    for n in nums:\n        total += n\n        return total\n\nprint(add_all([10, 20, 30]))",
+  "line": 5,
+  "fix": "    return total",
+  "wrong": [
+   "    return n",
+   "        return n",
+   "        print(total)"
+  ],
+  "why": "The return was inside the loop, so the function ended after the first number."
+ },
+ {
+  "level": "Medium",
+  "title": "No milk today",
+  "goal": "If an item isn't on the list, show 0. It should print 0.",
+  "code": "prices = {\"tea\": 10}\nprint(prices[\"milk\"])",
+  "line": 2,
+  "fix": "print(prices.get(\"milk\", 0))",
+  "wrong": [
+   "print(prices.get(\"tea\", 0))",
+   "print(prices[\"milk\", 0])",
+   "print(prices.milk)"
+  ],
+  "why": "Square brackets give an error when the key is missing. get lets you choose a safe value."
+ },
+ {
+  "level": "Medium",
+  "title": "Numbers in disguise",
+  "goal": "Add the values. It should print 30.",
+  "code": "values = [\"10\", \"20\"]\ntotal = 0\nfor v in values:\n    total += v\nprint(total)",
+  "line": 4,
+  "fix": "    total += int(v)",
+  "wrong": [
+   "    total += str(v)",
+   "    total = int(v)",
+   "    total += len(v)"
+  ],
+  "why": "The values are text. int turns each one into a number first. This happens a lot with CSV files."
+ },
+ {
+  "level": "Medium",
+  "title": "Two conditions",
+  "goal": "Count Delhi orders above 100. It should print 1.",
+  "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Delhi\", \"Delhi\", \"Pune\"], \"amount\": [50, 200, 300]})\nbig = df[df[\"city\"] == \"Delhi\" and df[\"amount\"] > 100]\nprint(len(big))",
+  "line": 3,
+  "fix": "big = df[(df[\"city\"] == \"Delhi\") & (df[\"amount\"] > 100)]",
+  "wrong": [
+   "big = df[(df[\"city\"] == \"Delhi\") | (df[\"amount\"] > 100)]",
+   "big = df[df[\"city\"] == \"Delhi\" & df[\"amount\"] > 100]",
+   "big = df[df[\"city\"] == \"Delhi\" or df[\"amount\"] > 100]"
+  ],
+  "why": "In Pandas, use & instead of and, with brackets around each condition."
+ },
+ {
+  "level": "Hard",
+  "title": "The one that got away",
+  "goal": "Remove every 2. It should print [1, 3].",
+  "code": "nums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)\nprint(nums)",
+  "line": 2,
+  "fix": "for n in nums[:]:",
+  "wrong": [
+   "for n in nums[2:]:",
+   "for n in set(nums):",
+   "for n in range(nums):"
+  ],
+  "why": "Removing items while looping over the same list makes Python skip some. nums[:] loops over a copy."
+ },
+ {
+  "level": "Hard",
+  "title": "Zero percent",
+  "goal": "3 of 4 orders are paid. It should print 75.0.",
+  "code": "paid = 3\ntotal = 4\npercent = paid // total * 100\nprint(percent)",
+  "line": 3,
+  "fix": "percent = paid / total * 100",
+  "wrong": [
+   "percent = paid % total * 100",
+   "percent = paid // (total * 100)",
+   "percent = total / paid * 100"
+  ],
+  "why": "// drops the decimals, so 3 // 4 is 0. Use / for percentages."
+ },
+ {
+  "level": "Hard",
+  "title": "The backup that wasn't",
+  "goal": "Keep the old prices safe. It should print [10, 20].",
+  "code": "prices = [10, 20]\nbackup = prices\nprices.append(50)\nprint(backup)",
+  "line": 2,
+  "fix": "backup = prices.copy()",
+  "wrong": [
+   "backup = [prices]",
+   "backup = prices[0]",
+   "backup == prices"
+  ],
+  "why": "backup = prices gives the same list a second name. copy makes a new list."
+ },
+ {
+  "level": "Hard",
+  "title": "The wrong month",
+  "goal": "This date is 5 November. It should print 11.",
+  "code": "import pandas as pd\nday = pd.to_datetime(\"05/11/2026\")\nprint(day.month)",
+  "line": 2,
+  "fix": "day = pd.to_datetime(\"05/11/2026\", dayfirst=True)",
+  "wrong": [
+   "day = pd.to_datetime(\"05/11/2026\", format=\"%m/%d/%Y\")",
+   "day = pd.to_datetime(\"11/05/2026\", dayfirst=True)",
+   "day = pd.to_datetime(\"05/11/2026\").day"
+  ],
+  "why": "Pandas reads 05/11 as May 11 unless you say that the day comes first."
+ }
+]

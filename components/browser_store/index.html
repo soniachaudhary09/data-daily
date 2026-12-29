@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"></head><body><script>
+const NAMES=["token","gemini"],PRE="data-daily-",send=(type,d)=>window.parent.postMessage({isStreamlitMessage:true,type,...d},"*");
+let done=null;
+function read(){const out={};for(const n of NAMES){try{out[n]=localStorage.getItem(PRE+n)||"";}catch(e){out[n]="";}}return out;}
+window.addEventListener("message",e=>{
+  if(e.data.type!=="streamlit:render")return;
+  const {write,write_id}=e.data.args;
+  if(done===write_id)return;
+  const first=done===null;done=write_id;
+  for(const n of NAMES)if(n in write){try{write[n]===null?localStorage.removeItem(PRE+n):localStorage.setItem(PRE+n,write[n]);}catch(err){}}
+  if(first)send("streamlit:setComponentValue",{value:read(),dataType:"json"});
+});
+send("streamlit:componentReady",{apiVersion:1});send("streamlit:setFrameHeight",{height:0});
+</script></body></html>
