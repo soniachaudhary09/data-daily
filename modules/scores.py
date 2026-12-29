@@ -83,7 +83,8 @@ def xp(history, played, questions):
     solved = questions.loc[questions.index.isin(history.loc[history["correct"] == 1, "question_id"])]
     solved = solved[solved["type"] != "speak"]
     wins = played[played["won"] == 1].drop_duplicates(["day", "game"])
-    return int(solved["level"].map(XP_FOR_LEVEL).fillna(10).sum()) + XP_FOR_WIN * len(wins)
+        return sum(XP_FOR_LEVEL.get(name, 10) for name in solved["level"]) + XP_FOR_WIN * len(wins)
+
 
 
 def level(points):
